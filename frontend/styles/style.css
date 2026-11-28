@@ -1,0 +1,121 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root{
+  --paper:#f4efe4; --paper-light:#fffdf7; --ink:#2f241b; --muted:#857766;
+  --accent:#a4452d; --accent-dark:#7c3221; --green:#3d5949;
+  --line:#ddd2bd; --shadow:0 12px 30px rgba(65,45,28,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(90,70,45,.035) 32px)}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Шапка */
+header{position:sticky;top:0;z-index:20;width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;background:rgba(244,239,228,.96);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(65,45,28,.05)}
+.logo{font:700 26px "Playfair Display",Georgia,serif;letter-spacing:.01em;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.logo-mark{display:inline-block;width:20px;height:3px;background:var(--accent);margin-left:6px}
+nav{display:flex;align-items:center;gap:26px}
+nav a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+nav a[hidden]{display:none}
+
+/* Полоса лавки */
+.ribbon{background:var(--green);color:#f6f0e4;overflow:hidden;white-space:nowrap;padding:9px 0;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid rgba(0,0,0,.15)}
+.ribbon div{display:inline-block;animation:marq 34s linear infinite}
+.ribbon:hover div{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Контейнер и заголовки */
+.container{max-width:1160px;margin:48px auto;padding:0 25px}
+h1{font:700 clamp(34px,5vw,58px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin-bottom:10px;color:var(--ink)}
+h2{font:600 26px "Playfair Display",Georgia,serif;margin-bottom:20px}
+.intro{font:italic 500 17px "Playfair Display",Georgia,serif;color:var(--muted);margin-bottom:28px}
+
+/* Фильтры и поля */
+.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;margin-bottom:32px;padding:18px;
+  background:var(--paper-light);border:1px solid var(--line);box-shadow:var(--shadow)}
+.filters input,.filters select{margin-bottom:0}
+input,select,textarea{width:100%;padding:13px 14px;background:var(--paper-light);border:1px solid var(--line);border-radius:0;
+  font-size:14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+option{background:var(--paper-light);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+
+/* Кнопки */
+button{border:1px solid var(--accent);border-radius:0;padding:12px 22px;color:#fffaf0;font-size:14px;font-weight:600;
+  letter-spacing:.03em;cursor:pointer;white-space:nowrap;background:var(--accent);transition:background .2s,transform .2s}
+button:hover{background:var(--accent-dark);transform:translateY(-2px)}
+button:active{transform:translateY(0)}
+.btn-secondary{background:transparent;color:var(--green);border-color:var(--green)}
+.btn-secondary:hover{background:var(--green);color:var(--paper-light)}
+.btn-danger{background:transparent;color:#9a3529;border-color:#c58a7e}
+.btn-danger:hover{background:#9a3529;color:#fff;border-color:#9a3529}
+.btn-success{background:transparent;color:var(--green);border-color:var(--green)}
+.btn-success:hover{background:var(--green);color:var(--paper-light)}
+
+/* Карточки книг */
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--paper-light);border:1px solid var(--line);border-top:3px solid var(--accent);
+  box-shadow:var(--shadow);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:nth-child(even){border-top-color:var(--green)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(65,45,28,.14)}
+.card img{display:block;width:100%;height:210px;object-fit:cover;background:#e8dfcd;border-bottom:1px solid var(--line);
+  filter:sepia(.12);transition:filter .3s}
+.card:hover img{filter:none}
+.card-content{padding:18px 20px 22px}
+.card h3{font:600 19px/1.3 "Playfair Display",Georgia,serif;margin-bottom:8px}
+.price{font:600 22px "Playfair Display",Georgia,serif;color:var(--accent);margin-bottom:8px}
+.card-info{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.seller-contacts{padding:10px 12px;margin-bottom:14px;background:rgba(244,239,228,.7);border-left:2px solid var(--green)}
+.seller-contacts p{font-size:12px;line-height:1.5;color:var(--muted);word-break:break-word}
+.seller-contacts .seller-name{color:var(--ink);font-weight:600}
+.seller-contacts a{color:var(--accent);text-decoration:underline}
+.sold{display:inline-block;padding:4px 10px;margin-bottom:12px;background:var(--green);color:#f6f0e4;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.card-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card-buttons button{padding:8px 12px;font-size:12px}
+
+/* Формы */
+form{width:100%;max-width:500px;padding:30px;background:var(--paper-light);border:1px solid var(--line);border-top:4px solid var(--accent);box-shadow:var(--shadow)}
+form input,form select,form textarea{margin-bottom:16px}
+form button{width:100%;margin-top:4px;padding:14px}
+form + p{margin-top:22px;color:var(--muted);font-size:14px}
+form + p a{color:var(--accent);font-weight:600;text-decoration:underline}
+.error{color:#9a3529;font-size:14px;margin-bottom:15px}
+
+/* Вход и регистрация */
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.auth-page .container{width:100%;max-width:450px;margin:0;padding:25px}
+.auth-page h1{text-align:center;margin-bottom:25px}
+.auth-page form{max-width:100%}
+.auth-page form + p{text-align:center}
+
+/* Адаптация */
+@media (max-width:900px){
+  .listings{grid-template-columns:repeat(2,1fr)}
+  .filters{grid-template-columns:1fr 1fr}
+  .filters button{grid-column:1/-1}
+  header{padding:0 4%}
+  nav{gap:15px}
+}
+@media (max-width:600px){
+  header{padding:18px 20px;flex-direction:column;gap:14px}
+  nav{justify-content:center;flex-wrap:wrap;gap:14px}
+  .container{margin:30px auto;padding:0 15px}
+  .listings{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr;padding:14px}
+  .filters button{grid-column:auto}
+  form{padding:22px}
+  .card img{height:220px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

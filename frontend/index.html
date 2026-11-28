@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переплёт — каталог книг</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <a href="index.html" class="logo">Переплёт<span class="logo-mark"></span></a>
+
+        <nav>
+            <a href="index.html">Каталог</a>
+            <a href="my.html">Мои книги</a>
+            <a href="add.html">Добавить книгу</a>
+
+            <a href="login.html" id="loginLink">Войти</a>
+            <a href="#" id="logoutLink" hidden>Выйти</a>
+        </nav>
+
+    </header>
+
+    <div class="ribbon" aria-hidden="true"><div>Книги с историей &nbsp;·&nbsp; Новые поступления каждую неделю &nbsp;·&nbsp; Продавай с лёгкостью &nbsp;·&nbsp; Находи редкости &nbsp;·&nbsp; Книги с историей &nbsp;·&nbsp; Новые поступления каждую неделю &nbsp;·&nbsp; Продавай с лёгкостью &nbsp;·&nbsp; Находи редкости &nbsp;·&nbsp; </div></div>
+
+    <main class="container">
+
+        <h1>Каталог книг</h1>
+        <p class="intro">Книжная лавка, где каждая книга ждёт нового читателя.</p>
+
+        <div class="filters">
+
+            <select id="category">
+                <option value="">Все категории</option>
+                <option value="fiction">Художественная литература</option>
+                <option value="nonfiction">Нон-фикшн</option>
+                <option value="textbooks">Учебники</option>
+                <option value="comics">Комиксы и манга</option>
+                <option value="rare">Редкие книги</option>
+                <option value="other">Другое</option>
+            </select>
+
+            <input
+                type="text"
+                id="city"
+                placeholder="Город"
+            >
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Название книги"
+            >
+
+            <button id="filterBtn">Найти</button>
+
+        </div>
+
+        <div id="listings" class="listings"></div>
+
+    </main>
+
+    <script type="module" src="js/index.js"></script>
+
+</body>
+</html>

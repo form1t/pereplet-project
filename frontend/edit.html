@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать книгу — Переплёт</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Редактирование книги</h1>
+
+        <form id="editForm">
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Название книги"
+                required
+            >
+
+            <textarea
+                id="description"
+                placeholder="Описание, автор, год издания"
+            ></textarea>
+
+            <input
+                type="number"
+                id="price"
+                placeholder="Цена"
+                min="0"
+                step="0.01"
+                required
+            >
+
+            <select id="category" required>
+                <option value="fiction">Художественная литература</option>
+                <option value="nonfiction">Нон-фикшн</option>
+                <option value="textbooks">Учебники</option>
+                <option value="comics">Комиксы и манга</option>
+                <option value="rare">Редкие книги</option>
+                <option value="other">Другое</option>
+            </select>
+
+            <input
+                type="text"
+                id="city"
+                placeholder="Город"
+                required
+            >
+
+            <input
+                type="url"
+                id="image_url"
+                placeholder="Ссылка на обложку"
+            >
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Телефон продавца"
+            >
+
+            <button type="submit">Сохранить изменения</button>
+
+        </form>
+
+        <p>
+            <a href="index.html">Вернуться в каталог</a>
+        </p>
+
+    </div>
+
+    <script type="module" src="js/edit.js"></script>
+
+</body>
+</html>
